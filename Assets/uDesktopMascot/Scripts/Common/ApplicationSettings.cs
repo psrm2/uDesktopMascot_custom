@@ -43,6 +43,11 @@ namespace uDesktopMascot
         /// メニューUIの設定
         /// </summary>
         public MenuUISettings MenuUISettings { get; private set; }
+
+        /// <summary>
+        /// チャット機能の設定
+        /// </summary>
+        public ChatSettings Chat { get; private set; }
         
         /// <summary>
         /// 設定ファイルが存在するかどうか
@@ -64,6 +69,7 @@ namespace uDesktopMascot
                 Display = new DisplaySettings();
                 Performance = new PerformanceSettings();
                 MenuUISettings = new MenuUISettings();
+                Chat = new ChatSettings();
 
                 LoadSettings();
                 
@@ -135,6 +141,9 @@ namespace uDesktopMascot
                     case "MenuUISettings":
                         AssignSettings(MenuUISettings, section.Value);
                         Log.Debug("MenuUISettings: " + MenuUISettings.BackgroundColor);
+                        break;
+                    case "ChatSettings":
+                        AssignSettings(Chat, section.Value);
                         break;
                     default:
                         Log.Warning($"未知の設定セクションが見つかりました: {section.Key}");
@@ -269,6 +278,7 @@ namespace uDesktopMascot
                     WriteSection(writer, "Display", Display);
                     WriteSection(writer, "Performance", Performance);
                     WriteSection(writer, "MenuUISettings", MenuUISettings);
+                    WriteSection(writer, "ChatSettings", Chat);
                 }
 
                 Log.Info("設定ファイルを生成しました: " + _settingsFilePath);

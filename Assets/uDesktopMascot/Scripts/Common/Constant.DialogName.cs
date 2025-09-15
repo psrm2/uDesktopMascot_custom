@@ -24,5 +24,10 @@
         /// モデルの追加と選択ダイアログ
         /// </summary>
         public const string SelectModelDialog = "SelectModelDialog";
+
+        /// <summary>
+        /// 設定ダイアログ
+        /// </summary>
+        public const string SettingsDialog = "SettingsDialog";
     }
 }

@@ -112,6 +112,28 @@ namespace uDesktopMascot
         private PiperVoiceConfig _ttsVoiceConfig;
         private bool _isTTSInitialized = false;
 
+        /// <summary>
+        /// 外部からプッシュトゥートークを開始する
+        /// </summary>
+        public void StartPushToTalk()
+        {
+            if (_isMiscrophoneOn) return;
+            _isMiscrophoneOn = true;
+            microphoneIcon.SwitchIcon(true);
+            speechToText?.ResumeRecording();
+        }
+
+        /// <summary>
+        /// 外部からプッシュトゥートークを終了する
+        /// </summary>
+        public void StopPushToTalk()
+        {
+            if (!_isMiscrophoneOn) return;
+            _isMiscrophoneOn = false;
+            microphoneIcon.SwitchIcon(false);
+            speechToText?.PauseRecording();
+        }
+
         private void Start()
         {
             SetEvents();

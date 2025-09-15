@@ -234,4 +234,15 @@ namespace uDesktopMascot
         /// </summary>
         public string BackgroundImagePath { get; set; } = "test.png";
     }
+
+    /// <summary>
+    /// チャット機能の設定
+    /// </summary>
+    public class ChatSettings
+    {
+        /// <summary>
+        /// プッシュトゥートークで使用するキー
+        /// </summary>
+        public string PushToTalkKey { get; set; } = "Space";
+    }
 }
